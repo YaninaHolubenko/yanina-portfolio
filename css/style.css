@@ -1,0 +1,792 @@
+/* Fonts */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Variables */
+:root {
+  --bg: #F7F5F2;
+  --text: #121212;
+  --muted: #6C6C6C;
+  --accent: #C7B29A;
+  --accent-dark: #B3A08B;
+  --error: #A4533F;
+  --card: #FFFFFF;
+  --line: rgba(18, 18, 18, .1);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, .35);
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --speed-fast: .3s;
+  --speed-slow: .6s;
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Animations */
+@keyframes archFade {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes workspaceGrow {
+  from {
+    transform: scale(.975);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Focus outline: shows which link or button is selected with the Tab key */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.section {
+  padding: 2rem 0;
+  scroll-margin-top: 4.5rem;
+}
+
+.section-title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+/* Header and menu */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247, 245, 242, .92);
+  backdrop-filter: blur(6px);    /* Blurs the page content under the header when scrolling */
+  border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+  position: relative;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  transition: color var(--speed-fast) ease;
+}
+
+.logo:hover {
+  color: var(--muted);
+}
+
+/* Burger button (phone) */
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.75rem;
+}
+
+/* Dropdown menu */
+.nav-list {
+  position: absolute;
+  right: .75rem;
+  top: 100%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 220px;
+  margin: 0;
+  padding: .5rem;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -22px rgba(0, 0, 0, .35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--speed-fast) ease, transform var(--speed-fast) ease, visibility var(--speed-fast) ease;
+}
+
+/* main.js adds .is-open to the nav when the burger is clicked.
+visibility and opacity are used instead of display, so the menu can fade in smoothly */
+.nav.is-open .nav-list {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-list a {
+  display: block;
+  padding: .6rem .75rem;
+  border-radius: 8px;
+  transition: background var(--speed-fast) ease;
+}
+
+.nav-list a:hover {
+  background: rgba(18, 18, 18, .08);
+}
+
+.nav-list a.active {
+  background: var(--line);
+}
+
+/* Buttons */
+.btn {
+  --bs-btn-padding-y: .6rem;
+  --bs-btn-border-radius: 999px;
+  min-width: 9rem;
+  transition: color var(--speed-fast) ease, background-color var(--speed-fast) ease, border-color var(--speed-fast) ease;
+}
+
+.btn-sm {
+  --bs-btn-padding-y: .35rem;
+  min-width: 7.5rem;
+}
+
+.btn-dark {
+  --bs-btn-hover-color: var(--bs-dark);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--bs-dark);
+  --bs-btn-active-color: var(--bs-dark);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--bs-dark);
+}
+
+
+/* Hero */
+.hero-images {
+  position: relative;
+  width: 78%;
+}
+
+.hero-workspace {
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.arch {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  z-index: 2;
+  width: 70%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  box-shadow: var(--shadow);
+  transform: translateY(-50%); /* Centres the arch vertically: top 50% + move up by half of its own height */
+}
+
+.arch img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-text .display {
+  margin: 0 0 .5rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.hero-text .display span {
+  display: block;
+}
+
+.hero-typed {
+  min-height: 1.6em;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.typed-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+.hero-text .lead {
+  max-width: 60ch;
+  margin: 1rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.is-loaded .arch {
+  animation: archFade .85s ease .1s both;
+}
+
+.is-loaded .hero-workspace {
+  animation: workspaceGrow 1.1s ease .6s both;
+}
+
+.is-loaded .hero-text {
+  animation: fadeUp .9s ease .8s both;
+}
+
+/* Profile */
+.profile-sub {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.profile-text {
+  max-width: 48ch;
+  margin: 0;
+}
+
+.profile-arch {
+  max-width: 520px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 999px 999px 0 0;
+  box-shadow: var(--shadow);
+}
+
+.profile-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Skills */
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  height: 100%;
+  margin: 0;
+  padding: 1rem .5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform var(--speed-slow) var(--ease-soft), box-shadow var(--speed-slow) var(--ease-soft);
+}
+
+.skill img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: transform var(--speed-slow) var(--ease-soft);
+}
+
+/* Leaflet logo */
+.skill img.skill-wide {
+  width: 100px;
+  max-width: 100%;
+}
+
+.skill figcaption {
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+/* Hover: the skill card moves up and gets a shadow */
+.skills .col:hover .skill {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.skills .col:hover .skill img {
+  transform: scale(1.1);
+}
+
+/* Experience */
+.experience-subtitle {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.experience-item {
+  margin-bottom: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.experience-item h4 {
+  margin: 0 0 .25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.experience-item p {
+  margin: 0;
+}
+
+.experience-meta {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.experience-link {
+  font-size: .9rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--speed-fast) ease;
+}
+
+.experience-link:hover {
+  text-decoration-color: var(--text);
+}
+
+.cv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.cv-card .experience-subtitle {
+  margin: 0 0 .25rem;
+}
+
+.cv-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cv-button {
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--accent-dark);
+}
+
+/* Portfolio */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform var(--speed-slow) var(--ease-soft), box-shadow var(--speed-slow) var(--ease-soft);
+}
+
+.portfolio .col:hover .project-card {
+  transform: translateY(-10px);
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .45);
+}
+
+/* Light area behind the phone */
+.project-shot {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0;
+  background: #EFEBE6;
+}
+
+/* Phone frame made with CSS */
+.project-phone {
+  display: block;
+  width: 150px;
+  overflow: hidden;
+  background: var(--text);
+  border: 6px solid var(--text);
+  border-radius: 26px;
+  transition: transform var(--speed-slow) var(--ease-soft);
+}
+
+.portfolio .col:hover .project-phone {
+  transform: scale(1.06) translateY(-4px);
+}
+
+.project-phone img {
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Card footer: project name and button */
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1.5rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: .25rem .5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* Project modals */
+.project-modal .modal-content {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.project-modal .modal-header,
+.project-modal .modal-footer {
+  border-color: var(--line);
+}
+
+.project-modal .modal-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.modal-subtitle {
+  margin: 1.25rem 0 .5rem;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+/* Contact */
+.contact-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.contact-form .form-control {
+  background: var(--card);
+  border-color: rgba(18, 18, 18, .2);
+  border-radius: 0;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(199, 178, 154, .35);
+}
+
+.contact-form {
+  --bs-form-invalid-color: var(--error);
+  --bs-form-invalid-border-color: var(--error);
+}
+
+.contact-form .form-control.is-invalid,
+.contact-form .form-control.is-invalid:focus {
+  border-color: var(--bs-form-invalid-border-color);
+  background-image: none;
+}
+
+.contact-form .loading,
+.contact-form .error-message,
+.contact-form .sent-message {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.contact-form .loading {
+  color: var(--muted);
+}
+
+.contact-form .loading::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0 .6rem -3px 0;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+
+.contact-form .error-message {
+  color: var(--error);
+  border-left-color: var(--error);
+}
+
+/* Footer */
+.footer {
+  padding: 1.25rem 1rem;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.footer-links a {
+  color: var(--text);
+  transition: color var(--speed-fast) ease;
+}
+
+.footer-links a:hover {
+  color: var(--muted);
+}
+
+/* Scroll top button */
+.scroll-top {
+  position: fixed;
+  right: 15px;
+  bottom: -15px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--speed-fast) ease, visibility var(--speed-fast) ease, bottom var(--speed-fast) ease, background-color var(--speed-fast) ease, color var(--speed-fast) ease;
+}
+
+.scroll-top i {
+  line-height: 0;
+}
+
+.scroll-top:active {
+  background: var(--text);
+  color: var(--card);
+}
+
+.scroll-top.active {
+  opacity: 1;
+  visibility: visible;
+  bottom: 15px;
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity var(--speed-fast) ease, visibility var(--speed-fast) ease;
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .is-loaded .arch,
+  .is-loaded .hero-workspace,
+  .is-loaded .hero-text,
+  .preloader-spinner,
+  .typed-cursor,
+  .contact-form .loading::before {
+    animation: none;
+  }
+ 
+  .portfolio .col:hover .project-card,
+  .portfolio .col:hover .project-phone,
+  .skills .col:hover .skill,
+  .skills .col:hover .skill img {
+    transform: none;
+  }
+}
+
+/* 768px and wider: normal menu, no burger */
+@media (min-width: 768px) {
+  .burger {
+    display: none;
+  }
+
+  .nav-list {
+    position: static;
+    flex-direction: row;
+    gap: 1rem;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-list a {
+    padding: .35rem .6rem;
+  }
+
+  .hero-text .display {
+    font-size: 3rem;
+  }
+}
+
+/* Desktop: 992px and wider */
+@media (min-width: 992px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-title {
+    font-size: 3.2rem;
+  }
+
+  .hero-text .display {
+    font-size: 4rem;
+  }
+
+  .profile-sub {
+    font-size: 1.35rem;
+  }
+
+  .profile-arch {
+    margin-left: auto;
+  }
+
+  .cv-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+}
